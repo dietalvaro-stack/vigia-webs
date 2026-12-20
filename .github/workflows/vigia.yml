@@ -15,7 +15,7 @@ jobs:
         run: |
           UA="Mozilla/5.0 (vigia-webs dietalvaro)"
           URLS="https://dietalvaro.com/ https://membresia.dietalvaro.com/ https://membresia.dietalvaro.com/login/"
-          mirar() { curl -s -o /dev/null -w '%{http_code}' -A "$UA" --max-time 30 -L "$1"; }
+          mirar() { curl -s -o /dev/null -w '%{http_code}' -A "$UA" --max-time 30 -L "$1" || true; }  # sin el true, un corte de 30 s paraba todo sin el segundo intento
           caidas=""
           for u in $URLS; do
             c=$(mirar "$u")
